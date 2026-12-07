@@ -1,0 +1,40 @@
+# Synthetic Non-Compliant Baseline Configuration (Safe Example for Gap Analysis)
+system_name: legacy-web-portal-01
+
+ssh:
+  permit_root_login: true
+  password_authentication: true
+  protocol: 2
+  max_auth_tries: 8
+  client_alive_interval: 0
+
+tls:
+  min_version: "1.0"
+  enabled_protocols:
+    - TLSv1.0
+    - TLSv1.1
+    - TLSv1.2
+  ciphers:
+    - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+    - TLS_RSA_WITH_3DES_EDE_CBC_SHA
+  hsts_enabled: false
+  hsts_max_age: 0
+
+headers:
+  content_security_policy: ""
+  x_frame_options: ""
+  x_content_type_options: "nosniff"
+  referrer_policy: ""
+  server_tokens: true
+
+password_policy:
+  min_length: 8
+  require_complexity: false
+  mfa_enforced: false
+  lockout_threshold: 10
+
+logging:
+  audit_logging_enabled: true
+  centralized_siem: false
+  retention_days: 90
+  ntp_synchronized: false
